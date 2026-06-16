@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meme Generator</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Meme Generator</h1>
+    </header>
+
+    <main>
+      <section id="gallery-section">
+        <h2>Pick an image to get started</h2>
+        <div id="gallery-container"></div>
+      </section>
+
+      <section id="meme-editor">
+        <div class="canvas-wrapper">
+          <canvas id="meme-canvas" width="500" height="400"></canvas>
+        </div>
+
+        <div class="controls">
+          <button class="btn-back" onclick="onBackToGallery()">
+            ← Back to Gallery
+          </button>
+
+          <hr class="divider" />
+
+          <div class="control-group">
+            <label for="meme-text">Line text</label>
+            <input
+              type="text"
+              id="meme-text"
+              placeholder="Enter meme text…"
+              oninput="onTxtInput(this.value)"
+            />
+          </div>
+
+          <div class="control-group">
+            <label for="meme-color">Text color</label>
+            <input
+              type="color"
+              id="meme-color"
+              value="#ffffff"
+              oninput="onColorInput(this.value)"
+            />
+          </div>
+
+          <div class="control-group">
+            <label>Font size</label>
+            <div class="btn-font-row">
+              <button
+                class="btn-font"
+                onclick="onFontSizeChange(-4)"
+                title="Decrease font size"
+              >
+                A−
+              </button>
+              <button
+                class="btn-font"
+                onclick="onFontSizeChange(4)"
+                title="Increase font size"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Lines</label>
+            <div class="btn-font-row">
+              <button
+                class="btn-line"
+                onclick="onAddLine()"
+                title="Add a new text line"
+              >
+                + Add Line
+              </button>
+              <button
+                class="btn-line"
+                onclick="onSwitchLine()"
+                title="Switch to next line"
+              >
+                ⇄ Switch
+              </button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <button class="btn-download" onclick="onDownloadMeme()">
+            ⬇ Download Meme
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/meme-service.js"></script>
+    <script src="js/meme-controller.js"></script>
+    <script src="js/gallery-controller.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
